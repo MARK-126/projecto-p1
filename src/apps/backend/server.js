@@ -20,9 +20,9 @@ app.use(express.static(path.join(__dirname, '../frontend')));
 const pool = mysql.createPool({
   host: 'localhost',
   port: 3308,
-  user: 'test-db-username',
-  password: 'test-db-password',
-  database: 'test-db',
+  user: 'db-username',
+  password: 'db-password',
+  database: 'db',
 });
 
 async function verificarConexion() {

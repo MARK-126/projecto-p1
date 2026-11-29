@@ -1,9 +1,5 @@
 # Proyecto Final – Programación 1
 
-¡Bienvenido al proyecto final de la materia Programación 1! 🚀
-
-Este proyecto es el resultado de todo el aprendizaje y esfuerzo realizado durante el curso. Aquí aplicamos conceptos fundamentales de desarrollo backend, frontend, bases de datos y buenas prácticas de programación para construir una aplicación web completa con gestión de usuarios.
-
 ## Descripción del Proyecto
 
 Desarrollamos una aplicación web full-stack utilizando Node.js, Express, MySQL y JavaScript vanilla. La aplicación permite gestionar usuarios mediante una interfaz web intuitiva y una API REST robusta con operaciones CRUD completas:
@@ -126,7 +122,7 @@ CREATE TABLE usuarios (
 O usando el comando:
 
 ```bash
-docker exec -i projecto-p1-test-db-1 mysql -utest-db-username -ptest-db-password test-db << EOF
+docker exec -i projecto-p1-test-db-1 mysql -u db-username -p db-password db << EOF
 CREATE TABLE IF NOT EXISTS usuarios (
   id INT AUTO_INCREMENT PRIMARY KEY,
   first_name VARCHAR(45) NOT NULL,
@@ -298,26 +294,3 @@ Si obtienes un error de conexión, verifica que:
 ### Error "Table doesn't exist"
 
 Asegúrate de haber creado la tabla `usuarios` en la base de datos (ver paso 4 de Instalación)
-
-## Mejoras Futuras
-
-- [ ] Agregar autenticación y autorización
-- [ ] Implementar paginación en la lista de usuarios
-- [ ] Agregar búsqueda y filtrado de usuarios
-- [ ] Validación de datos más robusta
-- [ ] Tests unitarios y de integración
-- [ ] Documentación de API con Swagger
-- [ ] Variables de entorno para configuración
-- [ ] Deploy en producción
-
-## Contribuciones
-
-Este es un proyecto educativo. Si encuentras algún bug o tienes sugerencias de mejora, no dudes en abrir un issue o crear un pull request.
-
-## Licencia
-
-Este proyecto es de código abierto y está disponible bajo la licencia ISC.
-
----
-
-¡Gracias por visitar este proyecto! Espero que te inspire a seguir aprendiendo y creando. 💡
