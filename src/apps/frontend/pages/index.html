@@ -3,53 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de Usuarios</title>
-    <link rel="stylesheet" href="../styles/index.css">
+    <title>Inicio | Gestión de Usuarios</title>
+    <link rel="stylesheet" href="/styles/index.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Gestión de Usuarios</h1>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="site-brand">Gestión de Usuarios</a>
+            <nav aria-label="Principal">
+                <ul class="nav-links">
+                    <li><a href="/" aria-current="page">Inicio</a></li>
+                    <li><a href="/usuarios.html">Usuarios</a></li>
+                    <li><a href="/acerca.html">Acerca de</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
-        <section class="usuarios-section">
-            <h2>Lista de Usuarios</h2>
-            <div id="usuarios-lista" class="usuarios-lista">
-                <p class="loading">Cargando usuarios...</p>
-            </div>
+    <main class="container">
+        <div class="page-header">
+            <h1>Sistema de gestión de usuarios</h1>
+            <p class="lead">
+                Aplicación web para registrar, consultar, modificar y dar de baja usuarios.
+                Los datos se guardan en una base MySQL y se acceden a través de una API REST.
+            </p>
+        </div>
+
+        <section class="panel">
+            <h2>Funcionalidades</h2>
+            <dl class="feature-list">
+                <div>
+                    <dt>Alta</dt>
+                    <dd>Registro de usuarios con nombre, apellido, email y DNI, validados antes de guardarse.</dd>
+                </div>
+                <div>
+                    <dt>Consulta</dt>
+                    <dd>Listado completo con búsqueda por nombre, email o DNI.</dd>
+                </div>
+                <div>
+                    <dt>Modificación</dt>
+                    <dd>Edición de los datos de cualquier usuario registrado.</dd>
+                </div>
+                <div>
+                    <dt>Baja</dt>
+                    <dd>Eliminación de usuarios con confirmación previa.</dd>
+                </div>
+            </dl>
+            <a href="/usuarios.html" class="btn btn-primary">Ir al listado de usuarios</a>
         </section>
+    </main>
 
-        <section class="form-section">
-            <h2 id="form-title">Crear Nuevo Usuario</h2>
-            <form id="usuario-form">
-                <input type="hidden" id="usuario-id">
-
-                <div class="form-group">
-                    <label for="first_name">Nombre *</label>
-                    <input type="text" id="first_name" name="first_name" placeholder="Nombre del usuario" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="las_name">Apellido *</label>
-                    <input type="text" id="las_name" name="las_name" placeholder="Apellido del usuario" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email *</label>
-                    <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="dni">DNI *</label>
-                    <input type="text" id="dni" name="dni" placeholder="12345678" required>
-                </div>
-
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-primary" id="submit-btn">Crear Usuario</button>
-                    <button type="button" class="btn btn-secondary" id="cancel-btn" style="display: none;">Cancelar</button>
-                </div>
-            </form>
-        </section>
-    </div>
-
-    <script src="../scripts/app.js"></script>
+    <footer class="site-footer">
+        <div class="container">
+            Práctica Profesionalizante I · IES 9-008 "Manuel Belgrano" · 2025
+        </div>
+    </footer>
 </body>
 </html>

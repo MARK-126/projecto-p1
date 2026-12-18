@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerca de | Gestión de Usuarios</title>
+    <link rel="stylesheet" href="/styles/index.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="site-brand">Gestión de Usuarios</a>
+            <nav aria-label="Principal">
+                <ul class="nav-links">
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/usuarios.html">Usuarios</a></li>
+                    <li><a href="/acerca.html" aria-current="page">Acerca de</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Acerca del proyecto</h1>
+            <p class="lead">
+                Proyecto de Práctica Profesionalizante I. El frontend (HTML, CSS y JavaScript)
+                está separado del backend (API REST en Node.js con Express), que guarda los datos en MySQL.
+            </p>
+        </div>
+
+        <section class="panel">
+            <h2>Tecnologías</h2>
+            <dl class="feature-list">
+                <div>
+                    <dt>Frontend</dt>
+                    <dd>HTML5, CSS3, JavaScript y Fetch API</dd>
+                </div>
+                <div>
+                    <dt>Backend</dt>
+                    <dd>Node.js, Express y mysql2</dd>
+                </div>
+                <div>
+                    <dt>Base de datos</dt>
+                    <dd>MySQL 8 en Docker</dd>
+                </div>
+                <div>
+                    <dt>Herramientas</dt>
+                    <dd>Docker Compose y ESLint</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="panel" aria-labelledby="api-titulo">
+            <h2 id="api-titulo">API REST</h2>
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="api-titulo">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th scope="col">Método</th>
+                            <th scope="col">Ruta</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>GET</code></td><td><code>/usuarios</code></td><td>Lista todos los usuarios</td></tr>
+                        <tr><td><code>POST</code></td><td><code>/usuarios</code></td><td>Crea un usuario</td></tr>
+                        <tr><td><code>PUT</code></td><td><code>/usuarios/:id</code></td><td>Reemplaza todos los datos de un usuario</td></tr>
+                        <tr><td><code>PATCH</code></td><td><code>/usuarios/:id</code></td><td>Modifica solo los campos enviados</td></tr>
+                        <tr><td><code>DELETE</code></td><td><code>/usuarios/:id</code></td><td>Elimina un usuario</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Arquitectura</h2>
+            <p>
+                El backend está organizado en capas: el controlador valida los datos y arma la respuesta HTTP,
+                y el servicio ejecuta las consultas SQL. Para sumar otra entidad, como productos o turnos,
+                se replica el módulo de usuarios sin modificar el código existente.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            Práctica Profesionalizante I · IES 9-008 "Manuel Belgrano" · 2025
+        </div>
+    </footer>
+</body>
+</html>

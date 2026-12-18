@@ -8,22 +8,26 @@ import { UserController } from './modules/user/user.controller.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const frontendDir = path.join(__dirname, '../frontend');
+
+const port = Number(process.env.BACKEND_PORT) || 3000;
+const dbConfig = {
+  host: process.env.DB_HOST || 'localhost',
+  port: Number(process.env.DB_PORT) || 3308,
+  user: process.env.DB_USER || 'db-username',
+  password: process.env.DB_PASSWORD || 'db-password',
+  database: process.env.DB_NAME || 'db',
+};
 
 const app = express();
-const port = process.env.BACKEND_PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
 
-app.use(express.static(path.join(__dirname, '../frontend')));
+app.use(express.static(path.join(frontendDir, 'pages')));
+app.use(express.static(frontendDir));
 
-const pool = mysql.createPool({
-  host: 'localhost',
-  port: 3308,
-  user: 'db-username',
-  password: 'db-password',
-  database: 'db',
-});
+const pool = mysql.createPool(dbConfig);
 
 async function verificarConexion() {
   try {
@@ -36,9 +40,9 @@ async function verificarConexion() {
     console.error(`  - Mensaje: ${error.message}`);
     console.error(`  - Código: ${error.code}`);
     console.error('\nVerifica que:');
-    console.error('  1. MySQL esté corriendo (docker-compose up -d)');
-    console.error('  2. Las credenciales sean correctas');
-    console.error('  3. La base de datos "test-db" exista');
+    console.error('  1. MySQL esté corriendo (docker compose up -d)');
+    console.error('  2. Las credenciales del .env coincidan con docker-compose.yml');
+    console.error(`  3. La base de datos "${dbConfig.database}" exista en ${dbConfig.host}:${dbConfig.port}`);
     return false;
   }
 }
@@ -49,23 +53,20 @@ const userController = new UserController(userService);
 app.get('/usuarios', (req, res) => userController.getUsers(req, res));
 app.post('/usuarios', (req, res) => userController.createUser(req, res));
 app.put('/usuarios/:id', (req, res) => userController.updateUser(req, res));
+app.patch('/usuarios/:id', (req, res) => userController.patchUser(req, res));
 app.delete('/usuarios/:id', (req, res) => userController.deleteUser(req, res));
-
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, '../frontend/pages/index.html'));
-});
 
 async function iniciarServidor() {
   const conexionExitosa = await verificarConexion();
 
   if (!conexionExitosa) {
-    console.error('\n El servidor no se iniciará debido a problemas de conexión con la base de datos');
+    console.error('\nEl servidor no se iniciará debido a problemas de conexión con la base de datos');
     process.exit(1);
   }
 
   app.listen(port, () => {
-    console.log(` Servidor escuchando en el puerto ${port}`);
-    console.log(` Frontend disponible en http://localhost:${port}`);
+    console.log(`Servidor escuchando en el puerto ${port}`);
+    console.log(`Frontend disponible en http://localhost:${port}`);
   });
 }
 

@@ -1,15 +1,24 @@
-# Proyecto Final – Programación 1
+# Proyecto Final – Práctica Profesionalizante I
 
 ## Descripción del Proyecto
 
-Desarrollamos una aplicación web full-stack utilizando Node.js, Express, MySQL y JavaScript vanilla. La aplicación permite gestionar usuarios mediante una interfaz web intuitiva y una API REST robusta con operaciones CRUD completas:
+Aplicación web full-stack desarrollada con Node.js, Express, MySQL y JavaScript vanilla. Permite gestionar usuarios mediante una interfaz web de tres páginas y una API REST con operaciones CRUD completas:
 
 - **GET**: Listar todos los usuarios
 - **POST**: Crear un nuevo usuario
-- **PUT**: Actualizar los datos de un usuario existente
+- **PUT**: Reemplazar todos los datos de un usuario existente
+- **PATCH**: Modificar solo algunos campos de un usuario existente
 - **DELETE**: Eliminar un usuario
 
-La arquitectura está pensada para ser escalable y fácil de mantener, separando claramente el frontend del backend, utilizando controladores y servicios, y conectando con una base de datos MySQL ejecutada en Docker.
+La arquitectura separa el frontend del backend, organiza el backend en controladores y servicios, y se conecta a una base de datos MySQL ejecutada en Docker.
+
+### Páginas
+
+| Ruta | Contenido |
+|------|-----------|
+| `/` | Inicio: presentación de la aplicación y sus funcionalidades |
+| `/usuarios.html` | Lista de usuarios con buscador y formulario de alta/edición |
+| `/acerca.html` | Tecnologías, endpoints de la API y arquitectura |
 
 ## Tecnologías Utilizadas
 
@@ -20,7 +29,7 @@ La arquitectura está pensada para ser escalable y fácil de mantener, separando
 - **CORS** - Middleware para habilitar CORS
 
 ### Frontend
-- **HTML5** - Estructura de la página
+- **HTML5** - Estructura de las páginas
 - **CSS3** - Estilos y diseño responsive
 - **JavaScript (ES6+)** - Lógica del cliente
 - **Fetch API** - Comunicación con la API REST
@@ -37,35 +46,35 @@ La arquitectura está pensada para ser escalable y fácil de mantener, separando
 
 ```
 projecto-p1/
-├── .docker/
-│   └── mysql/
-│       └── data/                    # Datos persistentes de MySQL
+├── db/
+│   └── init.sql
 ├── src/
 │   └── apps/
 │       ├── backend/
 │       │   ├── modules/
 │       │   │   └── user/
-│       │   │       ├── user.controller.js    # Controlador de usuarios
-│       │   │       └── user.service.js       # Lógica de negocio
-│       │   └── server.js                     # Servidor Express
+│       │   │       ├── user.controller.js
+│       │   │       └── user.service.js
+│       │   └── server.js
 │       └── frontend/
 │           ├── pages/
-│           │   └── index.html                # Página principal
+│           │   ├── index.html
+│           │   ├── usuarios.html
+│           │   └── acerca.html
 │           ├── scripts/
-│           │   └── app.js                    # Lógica del frontend
+│           │   └── app.js
 │           └── styles/
-│               └── index.css                 # Estilos de la aplicación
-├── docker-compose.yml                        # Configuración de Docker
-├── eslint.config.mjs                         # Configuración de ESLint
-├── package.json                              # Dependencias y scripts
-└── README.md                                 # Este archivo
+│               └── index.css
+├── .env.example
+├── docker-compose.yml
+├── eslint.config.mjs
+├── package.json
+└── README.md
 ```
 
 ## Requisitos Previos
 
-Antes de comenzar, asegúrate de tener instalado:
-
-- [Node.js](https://nodejs.org/) (v18 o superior)
+- [Node.js](https://nodejs.org/) v22.9 o superior
 - [Docker](https://www.docker.com/) y Docker Compose
 - [Git](https://git-scm.com/)
 
@@ -84,18 +93,30 @@ cd projecto-p1
 npm install
 ```
 
-### 3. Iniciar la base de datos
+### 3. Configurar las variables de entorno
 
 ```bash
-docker-compose up -d
+cp .env.example .env
 ```
 
-Esto iniciará un contenedor de MySQL en el puerto 3308 con la siguiente configuración:
-- Base de datos: `test-db`
-- Usuario: `test-db-username`
-- Contraseña: `test-db-password`
+| Variable | Valor por defecto | Descripción |
+|----------|-------------------|-------------|
+| `BACKEND_PORT` | `3000` | Puerto del servidor web |
+| `DB_HOST` | `localhost` | Host de MySQL |
+| `DB_PORT` | `3308` | Puerto de MySQL expuesto por Docker |
+| `DB_USER` | `db-username` | Usuario de MySQL |
+| `DB_PASSWORD` | `db-password` | Contraseña de MySQL |
+| `DB_NAME` | `db` | Nombre de la base de datos |
 
-### 4. Crear la tabla de usuarios
+Si no existe el archivo `.env`, el servidor usa los valores por defecto, que coinciden con `docker-compose.yml`.
+
+### 4. Iniciar la base de datos
+
+```bash
+docker compose up -d
+```
+
+La primera vez que se levanta el contenedor, MySQL ejecuta `db/init.sql`, que crea la tabla `usuarios` y carga tres usuarios de ejemplo. Puede tardar unos segundos en estar listo.
 
 #### Estructura de la tabla `usuarios`
 
@@ -103,35 +124,9 @@ Esto iniciará un contenedor de MySQL en el puerto 3308 con la siguiente configu
 |-------|------|---------------|-------------|
 | `id` | INT | PRIMARY KEY, AUTO_INCREMENT | Identificador único del usuario |
 | `first_name` | VARCHAR(45) | NOT NULL | Nombre del usuario |
-| `las_name` | VARCHAR(45) | NOT NULL | Apellido del usuario |
-| `email` | VARCHAR(45) | NOT NULL | Correo electrónico del usuario |
-| `dni` | INT | NOT NULL | Documento Nacional de Identidad |
-
-Conecta a MySQL y ejecuta:
-
-```sql
-CREATE TABLE usuarios (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  first_name VARCHAR(45) NOT NULL,
-  las_name VARCHAR(45) NOT NULL,
-  email VARCHAR(45) NOT NULL,
-  dni INT NOT NULL
-);
-```
-
-O usando el comando:
-
-```bash
-docker exec -i projecto-p1-test-db-1 mysql -u db-username -p db-password db << EOF
-CREATE TABLE IF NOT EXISTS usuarios (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  first_name VARCHAR(45) NOT NULL,
-  las_name VARCHAR(45) NOT NULL,
-  email VARCHAR(45) NOT NULL,
-  dni INT NOT NULL
-);
-EOF
-```
+| `last_name` | VARCHAR(45) | NOT NULL | Apellido del usuario |
+| `email` | VARCHAR(100) | NOT NULL, UNIQUE | Correo electrónico del usuario |
+| `dni` | VARCHAR(8) | NOT NULL, UNIQUE | Documento Nacional de Identidad (7 u 8 dígitos) |
 
 ### 5. Iniciar el servidor
 
@@ -139,27 +134,40 @@ EOF
 npm start
 ```
 
-El servidor se iniciará en `http://localhost:3000`
+La aplicación queda disponible en `http://localhost:3000`.
 
 ## Uso de la Aplicación
 
 ### Interfaz Web
 
-Abre tu navegador en `http://localhost:3000` para acceder a la aplicación web donde podrás:
+En `http://localhost:3000/usuarios.html` se puede:
 
-1. **Ver la lista de usuarios** - Se muestra automáticamente al cargar la página
-2. **Crear un usuario** - Completa el formulario con nombre, apellido, email y DNI
-3. **Editar un usuario** - Haz clic en "Editar" en la tarjeta del usuario
-4. **Eliminar un usuario** - Haz clic en "Eliminar" (requiere confirmación)
+1. **Ver la lista de usuarios** - Se carga automáticamente al abrir la página
+2. **Buscar usuarios** - Filtra por nombre, email o DNI mientras se escribe
+3. **Crear un usuario** - Completando el formulario con nombre, apellido, email y DNI
+4. **Editar un usuario** - Con el botón "Editar" de cada tarjeta
+5. **Eliminar un usuario** - Con el botón "Eliminar" (pide confirmación)
 
 ### API REST Endpoints
 
 | Método | Endpoint | Descripción | Body |
 |--------|----------|-------------|------|
 | GET | `/usuarios` | Obtener todos los usuarios | - |
-| POST | `/usuarios` | Crear un nuevo usuario | `{ first_name, las_name, email, dni }` |
-| PUT | `/usuarios/:id` | Actualizar un usuario | `{ first_name, las_name, email, dni }` |
+| POST | `/usuarios` | Crear un nuevo usuario | `{ first_name, last_name, email, dni }` |
+| PUT | `/usuarios/:id` | Reemplazar todos los datos de un usuario | `{ first_name, last_name, email, dni }` |
+| PATCH | `/usuarios/:id` | Modificar solo los campos enviados | Uno o más de `{ first_name, last_name, email, dni }` |
 | DELETE | `/usuarios/:id` | Eliminar un usuario | - |
+
+### Códigos de respuesta
+
+| Código | Cuándo |
+|--------|--------|
+| `200` | Consulta, actualización o eliminación correcta |
+| `201` | Usuario creado |
+| `400` | Datos inválidos (campos vacíos, email o DNI con formato incorrecto, ID inválido) |
+| `404` | El usuario no existe |
+| `409` | Ya existe un usuario con ese email o DNI |
+| `500` | Error interno del servidor |
 
 ### Ejemplos de Uso con cURL
 
@@ -174,7 +182,7 @@ curl -X POST http://localhost:3000/usuarios \
   -H "Content-Type: application/json" \
   -d '{
     "first_name": "Juan",
-    "las_name": "Pérez",
+    "last_name": "Pérez",
     "email": "juan@example.com",
     "dni": "12345678"
   }'
@@ -186,10 +194,17 @@ curl -X PUT http://localhost:3000/usuarios/1 \
   -H "Content-Type: application/json" \
   -d '{
     "first_name": "Juan",
-    "las_name": "García",
+    "last_name": "García",
     "email": "juan.garcia@example.com",
     "dni": "12345678"
   }'
+```
+
+**Modificar solo el email de un usuario:**
+```bash
+curl -X PATCH http://localhost:3000/usuarios/1 \
+  -H "Content-Type: application/json" \
+  -d '{ "email": "juan.nuevo@example.com" }'
 ```
 
 **Eliminar un usuario:**
@@ -200,97 +215,72 @@ curl -X DELETE http://localhost:3000/usuarios/1
 ## Scripts Disponibles
 
 - `npm start` - Inicia el servidor en modo watch (se reinicia automáticamente al detectar cambios)
-- `npm test` - Ejecuta los tests (actualmente sin implementar)
+- `npm run lint` - Revisa el código con ESLint
 
 ## Características Destacadas
 
 ### Backend
-- ✅ Arquitectura en capas (Controlador → Servicio → Base de datos)
-- ✅ Manejo de errores con try-catch
-- ✅ Verificación de conexión a la base de datos antes de iniciar
-- ✅ Servir archivos estáticos del frontend
-- ✅ CORS habilitado para desarrollo
+- Arquitectura en capas (Controlador → Servicio → Base de datos)
+- Validación de datos en el servidor y códigos HTTP adecuados (400, 404, 409, 500)
+- Consultas parametrizadas (protección contra inyección SQL)
+- Configuración por variables de entorno
+- Verificación de conexión a la base de datos antes de iniciar
 
 ### Frontend
-- ✅ Diseño responsive y moderno
-- ✅ Interfaz intuitiva con feedback visual
-- ✅ Validación de formularios
-- ✅ Mensajes de éxito/error
-- ✅ Edición inline de usuarios
-- ✅ Confirmación antes de eliminar
+- Tres páginas con navegación compartida
+- Diseño responsive
+- Buscador de usuarios en tiempo real
+- Validación del formulario antes de enviar
+- Mensajes de éxito y de error con el motivo informado por el servidor
+- Renderizado seguro con `textContent` (sin inyección de HTML)
+- Confirmación antes de eliminar
 
 ### Base de Datos
-- ✅ Configuración con Docker Compose
-- ✅ Datos persistentes
-- ✅ Pool de conexiones para mejor rendimiento
+- Configuración con Docker Compose
+- Creación automática de la tabla con `db/init.sql`
+- Datos persistentes
+- Pool de conexiones
 
 ## Comandos Útiles
 
-### Docker
-
 **Ver logs de MySQL:**
 ```bash
-docker-compose logs -f test-db
+docker compose logs -f db
 ```
 
 **Detener la base de datos:**
 ```bash
-docker-compose down
-```
-
-**Reiniciar la base de datos:**
-```bash
-docker-compose restart
+docker compose down
 ```
 
 **Conectar a MySQL:**
 ```bash
-docker exec -it projecto-p1-test-db-1 mysql -utest-db-username -ptest-db-password test-db
+docker compose exec db mysql -udb-username -pdb-password db
 ```
 
-### Git
-
-**Crear y cambiar a una nueva rama:**
+**Volver a crear la base desde cero** (borra todos los datos):
 ```bash
-git checkout -b nombre-de-la-rama
-```
-
-**Agregar archivos al área de preparación:**
-```bash
-git add .
-```
-
-**Hacer commit de los cambios:**
-```bash
-git commit -m "Descripción de los cambios"
-```
-
-**Subir la rama al repositorio remoto:**
-```bash
-git push origin nombre-de-la-rama
-```
-
-**Ver el estado del repositorio:**
-```bash
-git status
+docker compose down
+rm -rf .docker/mysql/data
+docker compose up -d
 ```
 
 ## Solución de Problemas
 
 ### Error de conexión a MySQL
 
-Si obtienes un error de conexión, verifica que:
-1. Docker esté corriendo
-2. El contenedor de MySQL esté activo: `docker-compose ps`
-3. El puerto 3308 no esté ocupado
-4. Las credenciales en `server.js` coincidan con las de `docker-compose.yml`
+1. Verificá que Docker esté corriendo
+2. Verificá que el contenedor esté activo: `docker compose ps`
+3. Verificá que el puerto 3308 no esté ocupado
+4. Verificá que los valores del `.env` coincidan con `docker-compose.yml`
+5. Si acabás de levantar el contenedor por primera vez, esperá unos segundos a que MySQL termine de inicializarse
 
 ### El servidor no inicia
 
-1. Verifica que el puerto 3000 esté disponible
-2. Asegúrate de haber instalado las dependencias: `npm install`
-3. Revisa los logs del servidor para ver errores específicos
+1. Verificá que el puerto 3000 esté disponible
+2. Asegurate de haber instalado las dependencias: `npm install`
+3. Verificá la versión de Node.js: `node -v` (se necesita 22.9 o superior)
 
 ### Error "Table doesn't exist"
 
-Asegúrate de haber creado la tabla `usuarios` en la base de datos (ver paso 4 de Instalación)
+`db/init.sql` solo se ejecuta cuando la carpeta `.docker/mysql/data` está vacía. Si la base se creó antes de agregar ese archivo, recreala con los pasos de "Volver a crear la base desde cero".

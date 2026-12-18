@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios | Gestión de Usuarios</title>
+    <link rel="stylesheet" href="/styles/index.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="site-brand">Gestión de Usuarios</a>
+            <nav aria-label="Principal">
+                <ul class="nav-links">
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/usuarios.html" aria-current="page">Usuarios</a></li>
+                    <li><a href="/acerca.html">Acerca de</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Usuarios</h1>
+        </div>
+
+        <div class="usuarios-layout">
+            <section class="panel" aria-labelledby="lista-titulo">
+                <div class="panel-header">
+                    <h2 id="lista-titulo">Listado</h2>
+                    <div class="buscador">
+                        <label for="buscador" class="visually-hidden">Buscar usuarios</label>
+                        <input type="search" id="buscador" placeholder="Buscar por nombre, email o DNI">
+                    </div>
+                </div>
+                <p id="contador" class="contador" aria-live="polite"></p>
+                <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="lista-titulo">
+                    <table class="tabla-usuarios">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">DNI</th>
+                                <th scope="col"><span class="visually-hidden">Acciones</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="usuarios-lista">
+                            <tr><td colspan="4" class="estado">Cargando usuarios...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel form-section" aria-labelledby="form-title">
+                <h2 id="form-title">Nuevo usuario</h2>
+                <form id="usuario-form" novalidate>
+                    <input type="hidden" id="usuario-id">
+
+                    <div class="form-group">
+                        <label for="first_name">Nombre</label>
+                        <input type="text" id="first_name" name="first_name" maxlength="45" autocomplete="given-name" required data-error="first_name-error">
+                        <p id="first_name-error" class="field-error">Ingresá el nombre.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="last_name">Apellido</label>
+                        <input type="text" id="last_name" name="last_name" maxlength="45" autocomplete="family-name" required data-error="last_name-error">
+                        <p id="last_name-error" class="field-error">Ingresá el apellido.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" maxlength="100" autocomplete="email" required data-error="email-error">
+                        <p id="email-error" class="field-error">Ingresá un email con el formato nombre@dominio.com.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dni">DNI</label>
+                        <span id="dni-hint" class="hint">7 u 8 dígitos, sin puntos</span>
+                        <input type="text" id="dni" name="dni" inputmode="numeric" pattern="\d{7,8}" maxlength="8" required aria-describedby="dni-hint" data-error="dni-error">
+                        <p id="dni-error" class="field-error">Ingresá un DNI de 7 u 8 dígitos, sin puntos.</p>
+                    </div>
+
+                    <p id="form-error" class="form-error" role="alert"></p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">Guardar</button>
+                        <button type="button" class="btn btn-secondary" id="cancel-btn" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            Práctica Profesionalizante I · IES 9-008 "Manuel Belgrano" · 2025
+        </div>
+    </footer>
+
+    <script src="/scripts/app.js"></script>
+</body>
+</html>

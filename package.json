@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node --watch src/apps/backend/server.js"
+    "start": "node --env-file-if-exists=.env --watch src/apps/backend/server.js",
+    "lint": "eslint src"
+  },
+  "engines": {
+    "node": ">=22.9"
   },
   "keywords": [],
   "author": "",

@@ -4,50 +4,41 @@ export class UserService {
   }
 
   async getUsers() {
-    try {
-      const [rows] = await this.pool.query('SELECT * FROM usuarios');
-      return rows;
-    } catch (error) {
-      console.error('Error al obtener usuarios: ' + error.message);
-    }
+    const [rows] = await this.pool.query(
+      'SELECT id, first_name, last_name, email, dni FROM usuarios ORDER BY id'
+    );
+    return rows;
   }
 
-  async createUser(user) {
-    try {
-      const { first_name, las_name, email, dni } = user;
-      const [result] = await this.pool.query(
-        'INSERT INTO usuarios (first_name, las_name, email, dni) VALUES (?, ?, ?, ?)',
-        [first_name, las_name, email, dni]
-      );
-      return { id: result.insertId, first_name, las_name, email, dni };
-    } catch (error) {
-      console.error('Error al crear usuario: ' + error.message);
-    }
+  async getUserById(id) {
+    const [rows] = await this.pool.query(
+      'SELECT id, first_name, last_name, email, dni FROM usuarios WHERE id = ?',
+      [id]
+    );
+    return rows[0] ?? null;
   }
 
-  async updateUser(id, user) {
-    try {
-      const { first_name, las_name, email, dni } = user;
-      const [result] = await this.pool.query(
-        'UPDATE usuarios SET first_name = ?, las_name = ?, email = ?, dni = ? WHERE id = ?',
-        [first_name, las_name, email, dni, id]
-      );
-      if (result.affectedRows === 1) {
-        return { id, first_name, las_name, email, dni };
-      }
+  async createUser({ first_name, last_name, email, dni }) {
+    const [result] = await this.pool.query(
+      'INSERT INTO usuarios (first_name, last_name, email, dni) VALUES (?, ?, ?, ?)',
+      [first_name, last_name, email, dni]
+    );
+    return { id: result.insertId, first_name, last_name, email, dni };
+  }
+
+  async updateUser(id, { first_name, last_name, email, dni }) {
+    const [result] = await this.pool.query(
+      'UPDATE usuarios SET first_name = ?, last_name = ?, email = ?, dni = ? WHERE id = ?',
+      [first_name, last_name, email, dni, id]
+    );
+    if (result.affectedRows === 0) {
       return null;
-    } catch (error) {
-      console.error('Error al actualizar usuario: ' + error.message);
     }
+    return { id, first_name, last_name, email, dni };
   }
 
   async deleteUser(id) {
-    try {
-      const [result] = await this.pool.query('DELETE FROM usuarios WHERE id = ?', [id]);
-      return result.affectedRows === 1;
-    } catch (error) {
-      console.error('Error al eliminar usuario: ' + error.message);
-    }
+    const [result] = await this.pool.query('DELETE FROM usuarios WHERE id = ?', [id]);
+    return result.affectedRows === 1;
   }
 }
-
